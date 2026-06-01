@@ -1,0 +1,74 @@
+<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+  <!-- Brand logo and Title -->
+  <div class="app-brand demo">
+    <a href="{{ url_for('inicio') }}" class="app-brand-link" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;">
+      <span class="app-brand-logo demo" style="height: auto; width: auto; display: flex;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="55" height="55">
+          <path fill="#2496ed" d="M13.983 11.078h2.119v-2.0h-2.119zm-2.537 0h2.117v-2.0h-2.117zm-2.536 0h2.117v-2.0H8.91zm-2.536 0h2.117v-2.0H6.374zm-2.536 0h2.117v-2.0H3.838zm10.145-2.52h2.119v-2.0h-2.119zm-2.537 0h2.117v-2.0h-2.117zm-2.536 0h2.117v-2.0H8.91zm-2.536 0h2.117v-2.0H6.374zm7.608-2.52h2.119v-2.0h-2.119zm-2.537 0h2.117v-2.0h-2.117zm4.045 7.56c-.15 2.56-1.57 4.76-4.52 4.76h-6.22c-3.13 0-5.69-2.56-5.69-5.7 0-3.14 2.56-5.69 5.69-5.69.17 0 .34.01.5.03v1.85c-.16-.02-.33-.03-.5-.03-2.12 0-3.84 1.72-3.84 3.84 0 2.12 1.72 3.84 3.84 3.84h6.22c2.12 0 3.84-1.72 3.84-3.84v-1.02c0-.46-.08-.91-.25-1.34l1.63-.94c.3.72.46 1.49.46 2.27v1.02zm1.63-2.54c-.16-.27-.45-.44-.77-.44h-1.63v1.85h1.63c.32 0 .61-.17.77-.44l1.23-2.13-1.23 1.16z"/>
+        </svg>
+      </span>
+      <span class="app-brand-title">Inicializando con Docker</span>
+    </a>
+  </div>
+
+  <div class="menu-inner-shadow"></div>
+  <ul class="menu-inner py-3">
+    
+    <!-- Inicio (Dashboard) -->
+    <li class="menu-item {% if request.path == '/' %} active {% endif %}">
+      <a href="{{ url_for('inicio') }}" class="menu-link">
+        <i class="menu-icon bi bi-house-door"></i>
+        <div>Inicio</div>
+      </a>
+    </li>
+
+    <!-- Registrar Empleado -->
+    <li class="menu-item {% if request.path == '/registrar-empleado' %} active {% endif %}">
+      <a href="{{ url_for('viewFormEmpleado') }}" class="menu-link">
+        <i class="menu-icon bi bi-person-plus"></i>
+        <div>Registrar Empleado</div>
+      </a>
+    </li>
+
+    <!-- Lista de Empleados -->
+    <li class="menu-item {% if request.path == '/lista-de-empleados' %} active{% endif %}">
+      <a href="/lista-de-empleados" class="menu-link">
+        <i class="menu-icon bi bi-people"></i>
+        <div>Lista de Empleados</div>
+      </a>
+    </li>
+
+    <!-- Reportes -->
+    <li class="menu-item {% if request.path == '/descargar-informe-empleados' %} active {% endif %}">
+      <a href="/descargar-informe-empleados" class="menu-link">
+        <i class="menu-icon bi bi-file-earmark-bar-graph"></i>
+        <div>Reportes</div>
+      </a>
+    </li>
+
+    <!-- Lista de Usuarios -->
+    <li class="menu-item {% if request.path == '/lista-de-usuarios' %} active {% endif %}">
+      <a href="/lista-de-usuarios" class="menu-link">
+        <i class="menu-icon bi bi-shield-check"></i>
+        <div>Lista de Usuarios</div>
+      </a>
+    </li>
+
+    <!-- Mi Perfil -->
+    <li class="menu-item {% if request.path == '/mi-perfil' %} active {% endif %}">
+      <a href="/mi-perfil" class="menu-link">
+        <i class="menu-icon bi bi-person-gear"></i>
+        <div>Mi Perfil</div>
+      </a>
+    </li>
+
+    <!-- Salir -->
+    <li class="menu-item">
+      <a href="{{ url_for('cerraSesion') }}" class="menu-link">
+        <i class="menu-icon bi bi-box-arrow-left"></i>
+        <div>Salir</div>
+      </a>
+    </li>
+
+  </ul>
+</aside>

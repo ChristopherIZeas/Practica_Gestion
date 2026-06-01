@@ -1,0 +1,207 @@
+{% extends 'public/base_cpanel.html' %}
+
+{% block title %}Crud con Python 🐍 | Lista de Empleados{% endblock %}
+
+{% block customCSS %}
+<style>
+  /* Custom action buttons styling matching mockup pills */
+  .btn-action {
+    width: 38px !important;
+    height: 32px !important;
+    border-radius: 8px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #ffffff !important;
+    border: none !important;
+    font-size: 1.15rem !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    cursor: pointer !important;
+    text-decoration: none !important;
+  }
+  
+  .btn-action:hover {
+    filter: brightness(1.1) !important;
+    transform: translateY(-1px) !important;
+  }
+  
+  .btn-action:active {
+    transform: translateY(1px) !important;
+  }
+
+  .btn-action-view {
+    background-color: #2563eb !important;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2) !important;
+  }
+
+  .btn-action-edit {
+    background-color: #10b981 !important;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2) !important;
+  }
+
+  .btn-action-delete {
+    background-color: #ef4444 !important;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.2) !important;
+  }
+
+  /* Table premium layout */
+  .table-custom {
+    width: 100%;
+    margin-top: 15px;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .table-custom th {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    font-weight: 700 !important;
+    font-size: 0.92rem !important;
+    padding: 18px 20px !important;
+    border-bottom: 2px solid #f1f5f9 !important;
+    text-align: left;
+    text-transform: none !important;
+    letter-spacing: 0px !important;
+  }
+
+  .table-custom td {
+    padding: 20px !important;
+    font-size: 0.95rem !important;
+    color: #334155 !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    background-color: #ffffff !important;
+    vertical-align: middle !important;
+  }
+
+  .table-custom tr:hover td {
+    background-color: #f8fafc !important;
+  }
+
+  /* Pagination pills styling */
+  .btn-page {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-page.active {
+    background-color: #2563eb;
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+  }
+
+  .btn-page:hover:not(:disabled):not(.active) {
+    background-color: rgba(37, 99, 235, 0.08);
+    color: #2563eb;
+  }
+
+  .btn-page:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="card">
+  <!-- Page Header -->
+  <h1 class="page-title">Lista de Empleados</h1>
+  <p class="page-subtitle">Consulta y administra la información de los empleados registrados.</p>
+
+  <!-- Search Filter Container -->
+  <div style="display: flex; justify-content: flex-end; margin-bottom: 25px;">
+    <div style="position: relative; width: 320px;">
+      <input
+        type="search"
+        id="search"
+        class="form-control"
+        style="border-radius: 12px; padding: 12px 40px 12px 16px; border: 1px solid rgba(0,0,0,0.1); background-color: #ffffff; outline: none; font-size: 0.9rem;"
+        placeholder="Buscar empleado..."
+        onkeyup="buscadorTable('tbl_empleados')" />
+      <i class="bi bi-search" style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: #64748b; pointer-events: none;"></i>
+    </div>
+  </div>
+
+  <!-- Employees Table -->
+  <div class="table-responsive" style="border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden;">
+    <table id="tbl_empleados" class="table-custom">
+      <thead>
+        <tr>
+          <th style="width: 60px;">#</th>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Sexo</th>
+          <th>Salario</th>
+          <th style="width: 150px;">Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for empleado in empleados %}
+        <tr id="empleado_{{ empleado.id_empleado }}">
+          <td style="font-weight: 600; color: #64748b;">{{ loop.index }}</td>
+          <td style="font-weight: 500;">{{ empleado.nombre_empleado }}</td>
+          <td>{{ empleado.apellido_empleado }}</td>
+          <td>{{ empleado.sexo_empleado }}</td>
+          <td style="font-weight: 600; color: #0f172a;">
+            $ {{ '{:,.0f}'.format(empleado.salario_empleado).replace(',', '.')}}
+          </td>
+          <td>
+            <div style="display: flex; gap: 8px;">
+              <!-- View details button -->
+              <a
+                href="/detalles-empleado/{{ empleado.id_empleado }}"
+                class="btn-action btn-action-view"
+                title="Ver detalles">
+                <i class="bi bi-eye"></i>
+              </a>
+              <!-- Edit details button -->
+              <a
+                href="{{ url_for('viewEditarEmpleado', id = empleado.id_empleado) }}"
+                class="btn-action btn-action-edit"
+                title="Actualizar Registro">
+                <i class="bi bi-pencil"></i>
+              </a>
+              <!-- Delete employee button -->
+              <a
+                href="#"
+                onclick="eliminarEmpleado('{{ empleado.id_empleado }}','{{ empleado.foto_empleado }}');"
+                class="btn-action btn-action-delete"
+                title="Eliminar registro">
+                <i class="bi bi-trash"></i>
+              </a>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Table Pagination Footer matching mockup -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 30px; padding: 0 5px;">
+    <span style="color: #64748b; font-size: 0.88rem; font-weight: 500;">
+      Mostrando 1 a {{ empleados|length }} de {{ empleados|length }} resultados
+    </span>
+    
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <button class="btn-page" disabled>
+        <i class="bi bi-chevron-left"></i>
+      </button>
+      <button class="btn-page active">1</button>
+      <button class="btn-page" disabled>
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

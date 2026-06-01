@@ -1,0 +1,279 @@
+{% extends 'public/base_cpanel.html' %}
+
+{% block title %}Crud con Python 🐍 | Actualizar Empleado{% endblock %}
+
+{% block customCSS %}
+<style>
+  /* Form inputs custom styling */
+  .form-label-custom {
+    color: #334155 !important;
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    margin-bottom: 8px !important;
+    display: block;
+  }
+
+  .form-control-custom {
+    width: 100% !important;
+    background-color: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 10px !important;
+    padding: 12px 16px !important;
+    color: #0f172a !important;
+    font-size: 0.95rem !important;
+    transition: all 0.2s ease !important;
+    outline: none !important;
+  }
+
+  .form-control-custom:focus {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+  }
+
+  .form-control-custom::placeholder {
+    color: #94a3b8 !important;
+  }
+
+  /* Custom Select */
+  .form-select-custom {
+    width: 100% !important;
+    background-color: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 10px !important;
+    padding: 12px 16px !important;
+    color: #334155 !important;
+    font-size: 0.95rem !important;
+    outline: none !important;
+    transition: all 0.2s ease !important;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23334155' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 12px 12px;
+  }
+
+  .form-select-custom:focus {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+  }
+
+  /* Submit Button custom style */
+  .btn-submit-form {
+    background-color: #1d4ed8 !important;
+    color: #ffffff !important;
+    font-size: 0.98rem !important;
+    font-weight: 600 !important;
+    padding: 14px 28px !important;
+    border-radius: 10px !important;
+    border: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    cursor: pointer !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 4px 15px rgba(29, 78, 216, 0.2) !important;
+  }
+
+  .btn-submit-form:hover {
+    background-color: #2563eb !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 20px rgba(29, 78, 216, 0.3) !important;
+  }
+
+  .btn-submit-form:active {
+    transform: translateY(1px) !important;
+  }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="card">
+  {% if respuestaEmpleado|length %}
+  <!-- Page Header -->
+  <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 6px;">
+    <a href="/lista-de-empleados" style="color: #0f172a; font-size: 1.5rem; display: flex; align-items: center; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#2563eb'" onmouseout="this.style.color='#0f172a'">
+      <i class="bi bi-arrow-left-circle"></i>
+    </a>
+    <h1 class="page-title" style="margin: 0 !important;">Actualizar Datos del Empleado</h1>
+  </div>
+  <p class="page-subtitle" style="margin-left: 39px;">Modifica los campos del formulario para actualizar el registro del empleado.</p>
+
+  <!-- Edit Form Grid -->
+  <form
+    class="form-horizontal"
+    method="POST"
+    action="{{ url_for('actualizarEmpleado', id = respuestaEmpleado.id_empleado ) }}"
+    autocomplete="off"
+    enctype="multipart/form-data">
+    
+    <!-- Hidden Employee ID -->
+    <input
+      type="text"
+      name="id_empleado"
+      value="{{ respuestaEmpleado.id_empleado }}"
+      required
+      hidden />
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+      
+      <!-- Nombre -->
+      <div>
+        <label class="form-label-custom">Nombre del empleado</label>
+        <input
+          type="text"
+          name="nombre_empleado"
+          value="{{ respuestaEmpleado.nombre_empleado }}"
+          class="form-control-custom"
+          placeholder="Ingrese el nombre"
+          required />
+      </div>
+
+      <!-- Apellido -->
+      <div>
+        <label class="form-label-custom">Apellido del empleado</label>
+        <input
+          type="text"
+          name="apellido_empleado"
+          value="{{ respuestaEmpleado.apellido_empleado }}"
+          class="form-control-custom"
+          placeholder="Ingrese el apellido"
+          required />
+      </div>
+
+      <!-- Sexo -->
+      <div>
+        <label class="form-label-custom">Sexo del empleado</label>
+        {% with tipo_sexo = {"1": "Masculino", "2": "Femenino"} %}
+        <select class="form-select-custom" name="sexo_empleado">
+          {% for clave, valor in tipo_sexo.items() %}
+            {% if clave == respuestaEmpleado.sexo_empleado|string %}
+              <option value="{{ clave }}" selected>{{ valor }}</option>
+            {% else %}
+              <option value="{{ clave }}">{{ valor }}</option>
+            {% endif %}
+          {% endfor %}
+        </select>
+        {% endwith %}
+      </div>
+
+      <!-- Telefono -->
+      <div>
+        <label class="form-label-custom">Teléfono del empleado</label>
+        <input
+          type="text"
+          name="telefono_empleado"
+          value="{{ respuestaEmpleado.telefono_empleado }}"
+          class="form-control-custom"
+          placeholder="Ingrese el teléfono"
+          required />
+      </div>
+
+      <!-- Email -->
+      <div>
+        <label class="form-label-custom">Email del empleado</label>
+        <input
+          type="email"
+          name="email_empleado"
+          value="{{ respuestaEmpleado.email_empleado }}"
+          class="form-control-custom"
+          placeholder="ejemplo@correo.com"
+          required />
+      </div>
+
+      <!-- Profesion -->
+      <div>
+        <label class="form-label-custom">Profesión del empleado</label>
+        <input
+          type="text"
+          name="profesion_empleado"
+          value="{{ respuestaEmpleado.profesion_empleado }}"
+          class="form-control-custom"
+          placeholder="Ingrese la profesión"
+          required />
+      </div>
+
+      <!-- Salario -->
+      <div>
+        <label class="form-label-custom">Salario del empleado</label>
+        <input
+          type="text"
+          name="salario_empleado"
+          value="{{ respuestaEmpleado.salario_empleado }}"
+          id="salario_empleado"
+          class="form-control-custom"
+          placeholder="Ingrese el salario"
+          required />
+      </div>
+
+      <!-- Current Photo Preview -->
+      <div>
+        <label class="form-label-custom">Foto actual del empleado</label>
+        <div style="display: flex; align-items: center; gap: 15px; background-color: #f8fafc; padding: 12px 18px; border-radius: 12px; border: 1px solid #e2e8f0;">
+          <img
+            src="/static/fotos_empleados/{{ respuestaEmpleado.foto_empleado }}"
+            style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid #ffffff; box-shadow: 0 4px 10px rgba(0,0,0,0.1);"
+            alt="{{ respuestaEmpleado.nombre_empleado }}" />
+          <div>
+            <span style="font-weight: 600; color: #0f172a; display: block; font-size: 0.9rem;">{{ respuestaEmpleado.nombre_empleado }}</span>
+            <span style="color: #64748b; font-size: 0.8rem; display: block;">{{ respuestaEmpleado.profesion_empleado }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- New Photo Upload Zone -->
+      <div style="grid-column: span 2;">
+        <label class="form-label-custom">Actualizar la foto del empleado</label>
+        <div style="background-color: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 25px; text-align: center; cursor: pointer; position: relative; transition: all 0.2s ease;" onmouseover="this.style.borderColor='#3b82f6'" onmouseout="this.style.borderColor='#cbd5e1'">
+          <input
+            type="file"
+            name="foto_empleado"
+            id="imageUpload"
+            accept=".png, .jpg, .jpeg"
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;"
+            onchange="previewFile()" />
+          <i class="bi bi-file-earmark-arrow-up" style="font-size: 2.2rem; color: #64748b; display: block; margin-bottom: 8px;" id="uploadIcon"></i>
+          <span style="font-weight: 600; color: #0f172a; display: block; font-size: 0.9rem;" id="uploadText">Seleccionar nueva imagen</span>
+          <span style="color: #64748b; font-size: 0.8rem; display: block; margin-top: 4px;" id="uploadSub">PNG, JPG hasta 5MB (Dejar en blanco para conservar foto actual)</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Submit Button matching form centered style -->
+    <div style="display: flex; justify-content: center; margin-top: 35px;">
+      <button type="submit" class="btn-submit-form">
+        <i class="bi bi-cloud-upload"></i>
+        Guardar registro ahora
+      </button>
+    </div>
+
+  </form>
+  {% else %}
+  <div style="text-align: center; padding: 40px 0;">
+    <h3 style="color: #64748b;">No existe el empleado</h3>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block customJS %}
+<!-- Interactive JavaScript uploader helper -->
+<script>
+  function previewFile() {
+    const fileInput = document.querySelector('#imageUpload');
+    const uploadIcon = document.querySelector('#uploadIcon');
+    const uploadText = document.querySelector('#uploadText');
+    const uploadSub = document.querySelector('#uploadSub');
+    
+    if (fileInput && fileInput.files && fileInput.files[0]) {
+      const file = fileInput.files[0];
+      uploadIcon.className = 'bi bi-check-circle-fill';
+      uploadIcon.style.color = '#10b981';
+      uploadText.innerText = '¡Nueva imagen seleccionada!';
+      uploadSub.innerText = file.name;
+    }
+  }
+</script>
+<script src="{{ url_for('static', filename ='assets/customJS/file.js') }}"></script>
+{% endblock %}

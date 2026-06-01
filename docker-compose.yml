@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  # Servidor de Base de Datos SQL Server
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: flask_db_sqlserver
+    restart: always
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=YourStrong@Pass123 # Clave fuerte requerida por SQL Server
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
+
+  # Aplicación Flask
+  web:
+    build: .
+    container_name: flask_app_web
+    restart: always
+    environment:
+      - DB_SERVER=db
+      - DB_USER=sa
+      - DB_PASSWORD=YourStrong@Pass123
+      - DB_DATABASE=crud_python
+      - FLASK_ENV=development
+    ports:
+      - "5600:5600"
+    volumes:
+      - .:/app
+    depends_on:
+      - db
+
+volumes:
+  mssql_data:

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html
+  lang="es"
+  class="light-style layout-menu-fixed"
+  dir="ltr"
+  data-theme="theme-default"
+  data-assets-path="../assets/"
+  data-template="vertical-menu-template-free">
+  <head>
+    {% include 'public/includes/head.html' %}
+    <!---->
+    {% block customCSS %} {% endblock %}
+
+    <style>
+      /* Main panel visual styles override */
+      body {
+        background-color: #f3f5f9 !important;
+        font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+        margin: 0 !important;
+      }
+
+      /* Sidebar styling */
+      #layout-menu {
+        background-color: #081225 !important;
+        border-right: none !important;
+        width: 260px !important;
+        position: fixed !important;
+        height: 100vh !important;
+      }
+
+      .app-brand {
+        height: auto !important;
+        padding: 30px 20px 20px 20px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+        margin-bottom: 15px !important;
+      }
+
+      .app-brand-title {
+        color: #ffffff !important;
+        font-size: 0.95rem !important;
+        font-weight: 600 !important;
+        margin-top: 12px !important;
+        text-align: center !important;
+        letter-spacing: -0.2px !important;
+        opacity: 0.95 !important;
+        text-transform: none !important;
+      }
+
+      /* Sidebar menu inner styling */
+      .menu-inner {
+        padding: 10px 15px !important;
+      }
+
+      .menu-item {
+        margin-bottom: 6px !important;
+      }
+
+      .menu-link {
+        border-radius: 12px !important;
+        color: #8c9bb4 !important;
+        font-size: 0.92rem !important;
+        font-weight: 500 !important;
+        padding: 12px 18px !important;
+        transition: all 0.25s ease !important;
+        background: transparent !important;
+        display: flex !important;
+        align-items: center !important;
+      }
+
+      .menu-item.active > .menu-link {
+        background: #1d4ed8 !important;
+        color: #ffffff !important;
+        box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3) !important;
+      }
+
+      .menu-link:hover {
+        background: rgba(255, 255, 255, 0.04) !important;
+        color: #ffffff !important;
+      }
+
+      .menu-icon {
+        margin-right: 14px !important;
+        font-size: 1.15rem !important;
+        color: inherit !important;
+      }
+
+      /* Hide unused navbar */
+      .layout-navbar {
+        display: none !important;
+      }
+
+      .layout-page {
+        padding-top: 0 !important;
+        padding-left: 260px !important;
+        background-color: #f3f5f9 !important;
+        min-height: 100vh;
+      }
+
+      .content-wrapper {
+        padding: 40px !important;
+      }
+
+      .container-xxl {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+
+      /* Base card custom styling (white containers) */
+      .card {
+        background: #ffffff !important;
+        border: none !important;
+        border-radius: 20px !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04) !important;
+        padding: 35px !important;
+        margin-bottom: 25px !important;
+      }
+
+      /* Custom page headings */
+      .page-title {
+        color: #0b1932 !important;
+        font-size: 1.65rem !important;
+        font-weight: 700 !important;
+        margin-top: 0 !important;
+        margin-bottom: 6px !important;
+        letter-spacing: -0.5px !important;
+      }
+
+      .page-subtitle {
+        color: #718096 !important;
+        font-size: 0.9rem !important;
+        margin-bottom: 35px !important;
+      }
+
+      /* Welcome Dashboard styling */
+      .welcome-banner {
+        background: linear-gradient(135deg, #ffffff 0%, #edf4fe 100%) !important;
+        border: 1px solid rgba(59, 130, 246, 0.08) !important;
+        border-radius: 24px !important;
+        padding: 40px 50px !important;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 35px !important;
+        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.02) !important;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .welcome-text-container {
+        max-width: 60%;
+        z-index: 2;
+      }
+
+      .welcome-title {
+        color: #0c1a30 !important;
+        font-size: 1.95rem !important;
+        font-weight: 800 !important;
+        margin-top: 0 !important;
+        margin-bottom: 12px !important;
+        letter-spacing: -0.5px !important;
+      }
+
+      .welcome-subtitle {
+        color: #4a5568 !important;
+        font-size: 1.05rem !important;
+        line-height: 1.6 !important;
+        margin: 0 !important;
+      }
+
+      .welcome-graphic {
+        width: 250px;
+        height: auto;
+        z-index: 1;
+      }
+
+      /* Metric stats grid styles */
+      .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 24px;
+        margin-bottom: 25px;
+      }
+
+      .metric-card {
+        background: #ffffff !important;
+        border-radius: 20px !important;
+        padding: 30px 25px !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03) !important;
+        border: 1px solid rgba(0, 0, 0, 0.01) !important;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        position: relative;
+        transition: all 0.3s ease;
+      }
+
+      .metric-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06) !important;
+      }
+
+      .metric-icon-wrapper {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        margin-bottom: 20px;
+      }
+
+      .metric-icon-blue {
+        background: #eff6ff;
+        color: #2563eb;
+      }
+
+      .metric-icon-green {
+        background: #ecfdf5;
+        color: #059669;
+      }
+
+      .metric-label {
+        color: #718096 !important;
+        font-size: 0.88rem !important;
+        font-weight: 600 !important;
+        margin-bottom: 8px !important;
+      }
+
+      .metric-value {
+        color: #0f172a !important;
+        font-size: 2.1rem !important;
+        font-weight: 800 !important;
+        margin-bottom: 18px !important;
+        line-height: 1.1 !important;
+      }
+
+      .metric-link {
+        color: #2563eb !important;
+        font-size: 0.85rem !important;
+        font-weight: 600 !important;
+        text-decoration: none !important;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: color 0.2s ease;
+      }
+
+      .metric-link:hover {
+        color: #1d4ed8 !important;
+        text-decoration: underline !important;
+      }
+
+      /* Alert success/error messages override */
+      .alert-success {
+        background: #0f9f87 !important;
+        border: none !important;
+        color: #ffffff !important;
+        border-radius: 14px !important;
+        padding: 16px 20px !important;
+        font-weight: 600 !important;
+        font-size: 0.95rem !important;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 25px !important;
+      }
+
+      .alert-success .btn-close {
+        filter: invert(1) grayscale(1) brightness(2) !important;
+        font-size: 0.75rem !important;
+        opacity: 0.9 !important;
+      }
+
+      /* Menu scrollbar and wrapper overrides */
+      .layout-menu-fixed .layout-menu {
+        position: fixed !important;
+      }
+
+      .layout-container {
+        min-height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    {% include 'public/includes/pre_loader.html' %}
+    <!---->
+    {% include 'public/includes/navbar.html' %}
+    <div class="layout-wrapper layout-content-navbar">
+      <div class="layout-container">
+        {% include 'public/includes/menu_sidebar.html' %}
+        <div class="layout-page">
+          <div class="content-wrapper">
+            <div class="container-xxl flex-grow-1 container-p-y">
+              {% include 'public/includes/messages.html' %}
+              <!---->
+              {% block body %}
+              <!-- Dashboard de Bienvenida por Defecto -->
+              <div class="welcome-banner">
+                <div class="welcome-text-container">
+                  <h1 class="welcome-title">Bienvenido al sistema</h1>
+                  <p class="welcome-subtitle">Gestiona la información de empleados de forma rápida y eficiente.</p>
+                </div>
+                
+                <!-- Illustration Graphic -->
+                <svg class="welcome-graphic" viewBox="0 0 260 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="25" y="15" width="160" height="100" rx="16" fill="#3b82f6" fill-opacity="0.1" filter="blur(10px)"/>
+                  <rect x="20" y="10" width="160" height="100" rx="16" fill="url(#cardGrad)" stroke="#60a5fa" stroke-opacity="0.4" stroke-width="1.5"/>
+                  <rect x="36" y="32" width="40" height="40" rx="20" fill="#ffffff" fill-opacity="0.2"/>
+                  <circle cx="56" cy="46" r="10" fill="#ffffff" fill-opacity="0.9"/>
+                  <path d="M40 70C40 62 46 58 56 58C66 58 72 62 72 70" fill="#ffffff" fill-opacity="0.9"/>
+                  <rect x="90" y="36" width="70" height="8" rx="4" fill="#ffffff" fill-opacity="0.8"/>
+                  <rect x="90" y="50" width="50" height="6" rx="3" fill="#ffffff" fill-opacity="0.6"/>
+                  <rect x="90" y="62" width="60" height="6" rx="3" fill="#ffffff" fill-opacity="0.6"/>
+                  <rect x="180" y="70" width="16" height="60" rx="8" fill="#93c5fd" fill-opacity="0.7"/>
+                  <rect x="202" y="40" width="16" height="90" rx="8" fill="#3b82f6" fill-opacity="0.8"/>
+                  <rect x="224" y="90" width="16" height="40" rx="8" fill="#60a5fa" fill-opacity="0.8"/>
+                  <defs>
+                    <linearGradient id="cardGrad" x1="20" y1="10" x2="180" y2="110" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#1d4ed8"/>
+                      <stop offset="1" stop-color="#3b82f6"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+
+              <!-- Metrics Grid -->
+              <div class="metrics-grid">
+                <!-- Card 1 -->
+                <div class="metric-card">
+                  <div class="metric-icon-wrapper metric-icon-blue">
+                    <i class="bi bi-people-fill"></i>
+                  </div>
+                  <div class="metric-label">Empleados Registrados</div>
+                  <div class="metric-value">3</div>
+                  <a href="/lista-de-empleados" class="metric-link">Ver empleados &rarr;</a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="metric-card">
+                  <div class="metric-icon-wrapper metric-icon-blue">
+                    <i class="bi bi-person-plus-fill"></i>
+                  </div>
+                  <div class="metric-label">Nuevos Empleados Este mes</div>
+                  <div class="metric-value">1</div>
+                  <a href="/lista-de-empleados" class="metric-link">Ver detalles &rarr;</a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="metric-card">
+                  <div class="metric-icon-wrapper metric-icon-blue">
+                    <i class="bi bi-file-earmark-bar-graph-fill"></i>
+                  </div>
+                  <div class="metric-label">Reportes Generados</div>
+                  <div class="metric-value">0</div>
+                  <a href="/descargar-informe-empleados" class="metric-link">Ver reportes &rarr;</a>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="metric-card">
+                  <div class="metric-icon-wrapper metric-icon-green">
+                    <i class="bi bi-shield-fill-check"></i>
+                  </div>
+                  <div class="metric-label">Usuarios Activos</div>
+                  <div class="metric-value">1</div>
+                  <a href="/lista-de-usuarios" class="metric-link">Ver usuarios &rarr;</a>
+                </div>
+              </div>
+              {% endblock %}
+            </div>
+
+            <div class="content-backdrop fade"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="layout-overlay layout-menu-toggle"></div>
+    </div>
+
+    {% include 'public/includes/js.html' %}
+    <!--Custom JS-->
+    {% block customJS %} {% endblock %}
+  </body>
+</html>

@@ -1,0 +1,233 @@
+{% extends 'public/base_cpanel.html' %}
+
+{% block title %}Crud con Python 🐍 | Registrar Empleado{% endblock %}
+
+{% block customCSS %}
+<style>
+  /* Form inputs custom styling */
+  .form-label-custom {
+    color: #334155 !important;
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    margin-bottom: 8px !important;
+    display: block;
+  }
+
+  .form-control-custom {
+    width: 100% !important;
+    background-color: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 10px !important;
+    padding: 12px 16px !important;
+    color: #0f172a !important;
+    font-size: 0.95rem !important;
+    transition: all 0.2s ease !important;
+    outline: none !important;
+  }
+
+  .form-control-custom:focus {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+  }
+
+  .form-control-custom::placeholder {
+    color: #94a3b8 !important;
+  }
+
+  /* Custom Select */
+  .form-select-custom {
+    width: 100% !important;
+    background-color: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 10px !important;
+    padding: 12px 16px !important;
+    color: #334155 !important;
+    font-size: 0.95rem !important;
+    outline: none !important;
+    transition: all 0.2s ease !important;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23334155' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 12px 12px;
+  }
+
+  .form-select-custom:focus {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+  }
+
+  /* Submit Button custom style */
+  .btn-submit-form {
+    background-color: #1d4ed8 !important;
+    color: #ffffff !important;
+    font-size: 0.98rem !important;
+    font-weight: 600 !important;
+    padding: 14px 28px !important;
+    border-radius: 10px !important;
+    border: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    cursor: pointer !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 4px 15px rgba(29, 78, 216, 0.2) !important;
+  }
+
+  .btn-submit-form:hover {
+    background-color: #2563eb !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 20px rgba(29, 78, 216, 0.3) !important;
+  }
+
+  .btn-submit-form:active {
+    transform: translateY(1px) !important;
+  }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="card">
+  <!-- Page Header -->
+  <h1 class="page-title">Registrar Nuevo Empleado</h1>
+  <p class="page-subtitle">Completa la información para agregar un nuevo empleado al sistema.</p>
+
+  <!-- Register Form Grid -->
+  <form
+    class="form-horizontal"
+    method="POST"
+    action="/form-registrar-empleado"
+    autocomplete="off"
+    enctype="multipart/form-data">
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+      
+      <!-- Nombre -->
+      <div>
+        <label class="form-label-custom">Nombre del empleado</label>
+        <input
+          type="text"
+          name="nombre_empleado"
+          class="form-control-custom"
+          placeholder="Ingrese el nombre"
+          required />
+      </div>
+
+      <!-- Apellido -->
+      <div>
+        <label class="form-label-custom">Apellido del empleado</label>
+        <input
+          type="text"
+          name="apellido_empleado"
+          class="form-control-custom"
+          placeholder="Ingrese el apellido"
+          required />
+      </div>
+
+      <!-- Sexo -->
+      <div>
+        <label class="form-label-custom">Sexo del empleado</label>
+        <select class="form-select-custom" name="sexo_empleado">
+          <option value="" selected disabled>Seleccione</option>
+          <option value="1">Masculino</option>
+          <option value="2">Femenino</option>
+        </select>
+      </div>
+
+      <!-- Telefono -->
+      <div>
+        <label class="form-label-custom">Teléfono del empleado</label>
+        <input
+          type="text"
+          name="telefono_empleado"
+          class="form-control-custom"
+          placeholder="Ingrese el teléfono"
+          required />
+      </div>
+
+      <!-- Email -->
+      <div>
+        <label class="form-label-custom">Email del empleado</label>
+        <input
+          type="email"
+          name="email_empleado"
+          class="form-control-custom"
+          placeholder="ejemplo@correo.com"
+          required />
+      </div>
+
+      <!-- Profesion -->
+      <div>
+        <label class="form-label-custom">Profesión del empleado</label>
+        <input
+          type="text"
+          name="profesion_empleado"
+          class="form-control-custom"
+          placeholder="Ingrese la profesión"
+          required />
+      </div>
+
+      <!-- Salario -->
+      <div>
+        <label class="form-label-custom">Salario del empleado</label>
+        <input
+          type="text"
+          name="salario_empleado"
+          id="salario_empleado"
+          class="form-control-custom"
+          placeholder="Ingrese el salario"
+          required />
+      </div>
+
+      <!-- Photo Upload Container -->
+      <div>
+        <label class="form-label-custom">Cargar imagen del empleado</label>
+        <div style="background-color: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 25px; text-align: center; cursor: pointer; position: relative; transition: all 0.2s ease;" onmouseover="this.style.borderColor='#3b82f6'" onmouseout="this.style.borderColor='#cbd5e1'">
+          <input
+            type="file"
+            name="foto_empleado"
+            id="imageUpload"
+            accept=".png, .jpg, .jpeg"
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;"
+            onchange="previewFile()" />
+          <i class="bi bi-file-earmark-arrow-up" style="font-size: 2.2rem; color: #64748b; display: block; margin-bottom: 8px;" id="uploadIcon"></i>
+          <span style="font-weight: 600; color: #0f172a; display: block; font-size: 0.9rem;" id="uploadText">Seleccionar imagen</span>
+          <span style="color: #64748b; font-size: 0.8rem; display: block; margin-top: 4px;" id="uploadSub">PNG, JPG hasta 5MB</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Submit Button matching uploader bottom centered style -->
+    <div style="display: flex; justify-content: center; margin-top: 35px;">
+      <button type="submit" class="btn-submit-form">
+        <i class="bi bi-cloud-upload"></i>
+        Guardar registro ahora
+      </button>
+    </div>
+
+  </form>
+</div>
+{% endblock %}
+
+{% block customJS %}
+<!-- Interactive JavaScript uploader helper -->
+<script>
+  function previewFile() {
+    const fileInput = document.querySelector('#imageUpload');
+    const uploadIcon = document.querySelector('#uploadIcon');
+    const uploadText = document.querySelector('#uploadText');
+    const uploadSub = document.querySelector('#uploadSub');
+    
+    if (fileInput && fileInput.files && fileInput.files[0]) {
+      const file = fileInput.files[0];
+      uploadIcon.className = 'bi bi-check-circle-fill';
+      uploadIcon.style.color = '#10b981';
+      uploadText.innerText = '¡Imagen seleccionada!';
+      uploadSub.innerText = file.name;
+    }
+  }
+</script>
+<script src="{{ url_for('static', filename ='assets/customJS/file.js') }}"></script>
+{% endblock %}

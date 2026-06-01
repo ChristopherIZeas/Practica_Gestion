@@ -1,0 +1,92 @@
+<div class="authentication-wrapper">
+  <div class="auth-card">
+    <!-- Docker Logo -->
+    <div style="display: flex; justify-content: center; margin-bottom: 5px;">
+      <svg class="docker-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="70" height="70">
+        <path fill="#2496ed" d="M13.983 11.078h2.119v-2.0h-2.119zm-2.537 0h2.117v-2.0h-2.117zm-2.536 0h2.117v-2.0H8.91zm-2.536 0h2.117v-2.0H6.374zm-2.536 0h2.117v-2.0H3.838zm10.145-2.52h2.119v-2.0h-2.119zm-2.537 0h2.117v-2.0h-2.117zm-2.536 0h2.117v-2.0H8.91zm-2.536 0h2.117v-2.0H6.374zm7.608-2.52h2.119v-2.0h-2.119zm-2.537 0h2.117v-2.0h-2.117zm4.045 7.56c-.15 2.56-1.57 4.76-4.52 4.76h-6.22c-3.13 0-5.69-2.56-5.69-5.7 0-3.14 2.56-5.69 5.69-5.69.17 0 .34.01.5.03v1.85c-.16-.02-.33-.03-.5-.03-2.12 0-3.84 1.72-3.84 3.84 0 2.12 1.72 3.84 3.84 3.84h6.22c2.12 0 3.84-1.72 3.84-3.84v-1.02c0-.46-.08-.91-.25-1.34l1.63-.94c.3.72.46 1.49.46 2.27v1.02zm1.63-2.54c-.16-.27-.45-.44-.77-.44h-1.63v1.85h1.63c.32 0 .61-.17.77-.44l1.23-2.13-1.23 1.16z"/>
+      </svg>
+    </div>
+
+    <!-- Title and Subtitle -->
+    <h3 class="auth-title">Iniciando sesión</h3>
+    <p class="auth-subtitle">Por favor, ingresa tus credenciales para continuar</p>
+
+    <!-- Login Form -->
+    <form id="formAuthentication" action="{{ url_for('loginCliente') }}" method="POST">
+      
+      <!-- Username Field -->
+      <div class="form-group-custom">
+        <label class="form-label-custom">Usuario</label>
+        <div class="input-wrapper-custom">
+          <i class="bi bi-person input-icon"></i>
+          <input
+            type="email"
+            class="input-custom"
+            name="email_user"
+            placeholder="Ingresa tu usuario"
+            autofocus
+            required />
+        </div>
+      </div>
+
+      <!-- Password Field -->
+      <div class="form-group-custom" style="margin-bottom: 12px;">
+        <label class="form-label-custom">Contraseña</label>
+        <div class="input-wrapper-custom">
+          <i class="bi bi-lock input-icon"></i>
+          <input
+            type="password"
+            class="input-custom"
+            name="pass_user"
+            id="pass_user"
+            placeholder="Ingresa tu contraseña"
+            required />
+          <i class="bi bi-eye toggle-password" id="togglePassword"></i>
+        </div>
+      </div>
+
+      <!-- Forgot Password Link -->
+      <div class="forgot-password-container">
+        <a href="{{ url_for('cpanelRecoveryPassUser') }}" class="link-action-custom">
+          ¿Olvidaste tu contraseña?
+        </a>
+      </div>
+
+      <!-- Submit Button -->
+      <button class="btn-submit-custom" type="submit">
+        <i class="bi bi-box-arrow-in-right"></i>
+        Iniciar sesión
+      </button>
+
+    </form>
+
+    <!-- Create Account Link -->
+    <p style="margin-top: 30px; margin-bottom: 0; color: #7c8ba1; font-size: 0.88rem;">
+      ¿No tienes cuenta? 
+      <a href="./register-user" class="link-action-custom" style="margin-left: 5px;">
+        Crear mi cuenta
+      </a>
+    </p>
+
+  </div>
+</div>
+
+<!-- Password Visibility Interactive Script -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const togglePassword = document.querySelector('#togglePassword');
+    const password = document.querySelector('#pass_user');
+    
+    if (togglePassword && password) {
+      togglePassword.addEventListener('click', function () {
+        // Toggle input type between password and text
+        const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+        password.setAttribute('type', type);
+        
+        // Toggle eye and eye-slash classes
+        this.classList.toggle('bi-eye');
+        this.classList.toggle('bi-eye-slash');
+      });
+    }
+  });
+</script>
